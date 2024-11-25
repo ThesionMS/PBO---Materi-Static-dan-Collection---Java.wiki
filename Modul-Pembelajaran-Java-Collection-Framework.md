@@ -1,11 +1,11 @@
-### **Modul Pembelajaran Java: Collection Framework**
+# **Modul Pembelajaran Java: Collection Framework**
 
-### **Pengantar Collection di Java**
+## **Pengantar Collection di Java**
 Dalam pemrograman Java, **Collection** adalah kerangka kerja yang menyediakan arsitektur untuk menyimpan dan memanipulasi sekumpulan objek. Collection memungkinkan penyimpanan objek dalam sebuah wadah (container) yang memungkinkan pengelolaan data dengan lebih fleksibel.
 
 Java Collection mendukung **polimorfisme**, sehingga dapat menyimpan objek dari kelas apa pun yang diturunkan dari `Object`. Dengan menggunakan **Generics**, Collection dapat mengetahui tipe data yang disimpannya, yang menjadikan program lebih aman dan mengurangi kesalahan runtime.
 
-### **Dasar-Dasar Java Collection**
+## **Dasar-Dasar Java Collection**
 Beberapa operasi dasar yang dapat dilakukan pada Collection antara lain:
 
 - **add(item)** - Menambahkan item ke Collection.
@@ -15,191 +15,171 @@ Beberapa operasi dasar yang dapat dilakukan pada Collection antara lain:
 - **retainAll(collection)** - Menyimpan elemen yang ada di Collection lain.
 - **contains(item)** - Mengecek apakah item ada dalam Collection.
 
-### **Membuat Collection di Java**
-Contoh implementasi dasar dari Collection di Java menggunakan `ArrayList`:
+## **Membuat Collection di Java**
+
+### **Collection Framework**
+
+#### **Pengertian**:  
+Collection Framework adalah kumpulan antarmuka (interface) dan kelas di Java yang digunakan untuk menyimpan dan memanipulasi kelompok data. Ini mencakup struktur data seperti `List`, `Set`, `Queue`, dan `Map`.
+
+#### **Keuntungan Menggunakan Collection Framework:**
+1. **Reusability**: Dapat digunakan ulang dalam berbagai program.
+2. **Generics**: Mendukung tipe data spesifik sehingga mengurangi kebutuhan casting.
+3. **Manipulasi Data Mudah**: Operasi seperti penambahan, penghapusan, pencarian elemen menjadi lebih sederhana.
+
+---
+
+### **List**
+
+#### **Pengertian**:  
+`List` adalah struktur data yang mendukung:
+1. Elemen berurut berdasarkan indeks.
+2. Duplikat elemen diperbolehkan.
+
+#### **Implementasi: ArrayList**
+- `ArrayList` adalah salah satu implementasi `List` yang menggunakan array dinamis.  
 
 ```java
 import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<String> list = new ArrayList<>();
-        list.add("Java");
-        list.add("Python");
-        list.add("C++");
-        
-        // Iterasi dengan loop for biasa
-        for (int i = 0; i < list.size(); i++) {
-            String item = list.get(i);
-            System.out.println(item);
-        }
+        // #1 Membuat ArrayList untuk menyimpan nama
+        ArrayList<String> namaList = new ArrayList<>();
 
-        // Iterasi dengan for-each
-        for (String item : list) {
-            System.out.println(item);
-        }
+        // #2 Menambahkan elemen
+        namaList.add("Andi");  // Tambah "Andi"
+        namaList.add("Budi");  // Tambah "Budi"
+        namaList.add("Andi");  // Duplikasi diperbolehkan
 
-        // Iterasi menggunakan Iterator
-        Iterator<String> iterator = list.iterator();
-        while (iterator.hasNext()) {
-            System.out.println(iterator.next());
-        }
+        // #3 Membaca elemen berdasarkan indeks
+        System.out.println("Nama di indeks 0: " + namaList.get(0)); // Cetak: "Andi"
 
-        // Iterasi menggunakan Lambda Expression
-        list.forEach(item -> System.out.println(item));
+        // #4 Mengupdate elemen
+        namaList.set(1, "Bayu"); // Ganti elemen indeks 1 jadi "Bayu"
 
-        // Iterasi menggunakan method reference
-        list.forEach(System.out::println);
+        // #5 Menghapus elemen
+        namaList.remove(2); // Hapus elemen di indeks 2
+
+        // #6 Menampilkan semua elemen
+        System.out.println("Daftar Nama: " + namaList); // Cetak: [Andi, Bayu]
     }
 }
 ```
 
-### **Generic Collection**
-Dengan menggunakan **Generics**, kita dapat menentukan tipe data spesifik yang disimpan di Collection:
+#### **Penjelasan Kode:**
+1. **`ArrayList<String>`**: Membuat list yang menyimpan elemen tipe `String`.
+2. **`add`**: Menambahkan elemen baru.
+3. **`get`**: Mengakses elemen berdasarkan indeks.
+4. **`set`**: Mengupdate elemen.
+5. **`remove`**: Menghapus elemen.
+
+---
+
+### **Set**
+
+#### **Pengertian**:  
+`Set` menyimpan elemen yang **unik** tanpa duplikasi dan tidak mempertahankan urutan elemen.  
+
+#### **Implementasi: HashSet**
+- `HashSet` adalah implementasi `Set` yang menggunakan hashing untuk menyimpan elemen.  
 
 ```java
 import java.util.HashSet;
-import java.util.List;
-import java.util.ArrayList;
 
 public class Main {
     public static void main(String[] args) {
-        Collection<String> strSet = new HashSet<>(); // Menyimpan tipe String
-        strSet.add("A");
-        strSet.add("B");
+        // #1 Membuat HashSet untuk nama kota
+        HashSet<String> kotaSet = new HashSet<>();
 
-        List<Integer> arr_i = new ArrayList<>(); // Menyimpan tipe Integer
-        arr_i.add(1);
-        arr_i.add(2);
+        // #2 Menambahkan elemen
+        kotaSet.add("Jakarta");  // Tambah "Jakarta"
+        kotaSet.add("Bandung");  // Tambah "Bandung"
+        kotaSet.add("Jakarta");  // Duplikasi diabaikan
 
-        ArrayList<Employee> empList = new ArrayList<>(); // Menyimpan objek Employee
-        empList.add(new Employee("John", 5000));
-        empList.add(new Employee("Jane", 7000));
+        // #3 Menampilkan elemen
+        System.out.println("Daftar Kota: " + kotaSet); // Cetak: [Jakarta, Bandung]
+
+        // #4 Menghapus elemen
+        kotaSet.remove("Jakarta"); // Hapus "Jakarta"
+
+        // #5 Mengecek keberadaan elemen
+        System.out.println("Apakah Bandung ada? " + kotaSet.contains("Bandung")); // Cetak: true
     }
 }
 ```
 
-### **Pengurutan Collection dengan Comparable dan Comparator**
+#### **Penjelasan Kode:**
+1. **`HashSet<String>`**: Menyimpan elemen string unik.
+2. **`add`**: Menambahkan elemen baru (tidak menyimpan duplikat).
+3. **`remove`**: Menghapus elemen.
+4. **`contains`**: Mengecek apakah elemen ada di `Set`.
 
-#### **1. Comparable Interface**
-Jika kita ingin mengurutkan objek berdasarkan satu properti, kita bisa menggunakan **Comparable**. Implementasikan metode `compareTo()` di dalam kelas objek yang ingin diurutkan:
+---
+
+### **Queue**
+
+#### **Pengertian**:  
+`Queue` adalah struktur data dengan konsep FIFO (*First In, First Out*), di mana elemen pertama yang masuk akan menjadi elemen pertama yang keluar.
+
+#### **Implementasi: PriorityQueue**
+- `PriorityQueue` menyimpan elemen dengan prioritas tertentu.  
 
 ```java
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-
-class Employee implements Comparable<Employee> {
-    private String name;
-    private int salary;
-
-    public Employee(String name, int salary) {
-        this.name = name;
-        this.salary = salary;
-    }
-
-    public String getName() { return name; }
-    public int getSalary() { return salary; }
-
-    @Override
-    public int compareTo(Employee other) {
-        return Integer.compare(this.salary, other.salary); // Mengurutkan berdasarkan gaji
-    }
-}
+import java.util.PriorityQueue;
 
 public class Main {
     public static void main(String[] args) {
-        List<Employee> employees = new ArrayList<>();
-        employees.add(new Employee("Alice", 4000));
-        employees.add(new Employee("Bob", 3500));
+        // #1 Membuat PriorityQueue
+        PriorityQueue<Integer> angkaQueue = new PriorityQueue<>();
 
-        Collections.sort(employees);
+        // #2 Menambahkan elemen
+        angkaQueue.add(10); // Tambah 10
+        angkaQueue.add(5);  // Tambah 5
+        angkaQueue.add(8);  // Tambah 8
 
-        for (Employee e : employees) {
-            System.out.println(e.getName() + " - " + e.getSalary());
-        }
+        // #3 Menampilkan elemen teratas
+        System.out.println("Elemen pertama: " + angkaQueue.peek()); // Cetak: 5
+
+        // #4 Menghapus elemen teratas
+        angkaQueue.poll(); // Menghapus elemen 5
+
+        // #5 Menampilkan elemen
+        System.out.println("Isi Queue: " + angkaQueue); // Cetak: [8, 10]
     }
 }
 ```
 
-#### **2. Comparator Interface**
-Jika kita perlu mengurutkan berdasarkan lebih dari satu properti, gunakan **Comparator**:
+---
 
+### **Map**
+
+#### **Pengertian**:  
+`Map` menyimpan data dalam pasangan *key-value*. Setiap `key` harus unik, tetapi `value` dapat duplikat.  
+
+#### **Implementasi: HashMap**
 ```java
-import java.util.Comparator;
-import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
-
-class Employee {
-    private String name;
-    private int salary;
-
-    public Employee(String name, int salary) {
-        this.name = name;
-        this.salary = salary;
-    }
-
-    public String getName() { return name; }
-    public int getSalary() { return salary; }
-}
-
-class SalaryComparator implements Comparator<Employee> {
-    @Override
-    public int compare(Employee e1, Employee e2) {
-        return Integer.compare(e1.getSalary(), e2.getSalary());
-    }
-}
+import java.util.HashMap;
 
 public class Main {
     public static void main(String[] args) {
-        List<Employee> employees = new ArrayList<>();
-        employees.add(new Employee("Alice", 4000));
-        employees.add(new Employee("Bob", 5000));
+        // #1 Membuat HashMap
+        HashMap<Integer, String> mahasiswaMap = new HashMap<>();
 
-        employees.sort(new SalaryComparator());
+        // #2 Menambahkan pasangan key-value
+        mahasiswaMap.put(1, "Andi");   // Key: 1, Value: "Andi"
+        mahasiswaMap.put(2, "Budi");   // Key: 2, Value: "Budi"
 
-        for (Employee e : employees) {
-            System.out.println(e.getName() + " - " + e.getSalary());
-        }
+        // #3 Membaca value berdasarkan key
+        System.out.println("Nama Mahasiswa (Key=2): " + mahasiswaMap.get(2)); // Cetak: Budi
+
+        // #4 Menghapus pasangan key-value
+        mahasiswaMap.remove(1); // Hapus pasangan dengan key 1
+
+        // #5 Menampilkan semua pasangan key-value
+        System.out.println("Data Mahasiswa: " + mahasiswaMap); // Cetak: {2=Budi}
     }
 }
 ```
 
-### **Filter Elemen dari Collection**
-Memfilter elemen dapat dilakukan dengan **Lambda** dan **Stream API**. Misalnya, mencari `Employee` dengan gaji di atas 5000:
-
-```java
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
-
-public class Main {
-    public static void main(String[] args) {
-        List<Employee> employees = new ArrayList<>();
-        employees.add(new Employee("John", 5000));
-        employees.add(new Employee("Jane", 7000));
-
-        List<Employee> highPaid = employees.stream()
-                                           .filter(e -> e.getSalary() > 5000)
-                                           .collect(Collectors.toList());
-
-        highPaid.forEach(e -> System.out.println(e.getName()));
-    }
-}
-```
-
-Menggunakan `findFirst()` untuk menemukan satu elemen yang sesuai:
-
-```java
-Employee result = employees.stream()
-                           .filter(e -> e.getName().equals("Jane"))
-                           .findFirst()
-                           .orElse(null);
-
-System.out.println(result != null ? result.getName() : "Employee not found");
-```
-
-### **Kesimpulan**
-Modul ini memberikan panduan dasar mengenai penggunaan **Java Collection** beserta teknik pengurutan dan pemfilteran data. Dengan memanfaatkan **Generics** dan **Lambda Expressions**, kode menjadi lebih efisien dan mudah dibaca. Collection di Java sangat berguna untuk menyimpan dan memanipulasi data dinamis serta memberikan fleksibilitas yang tinggi bagi pengembang dalam bekerja dengan data dalam skala besar.
+---
