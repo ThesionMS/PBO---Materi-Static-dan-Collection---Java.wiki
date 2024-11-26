@@ -88,73 +88,7 @@ public class Main {
 
 ---
 
-## 2. Final Keyword
-
-Keyword `final` dalam Java memiliki beberapa penggunaan yang berbeda tergantung pada konteksnya. Secara umum, `final` menunjukkan bahwa suatu nilai atau definisi tidak dapat diubah.
-
-### 2.1 Final pada Variabel
-
-Variabel yang dideklarasikan sebagai `final` tidak dapat diubah setelah diberi nilai. Jika `final` digunakan pada variabel primitive, nilainya tetap konstan. Jika digunakan pada objek, referensi ke objek tersebut tidak bisa diubah, namun isi objek masih dapat dimodifikasi.
-
-#### Contoh:
-
-```java
-public class Konstanta {
-    public static final double PI = 3.14159;
-
-    public static void main(String[] args) {
-        System.out.println("Nilai PI: " + PI);
-    }
-}
-```
-
-**Penjelasan:**
-
-- Variabel `PI` dideklarasikan sebagai `final` dan `static`, menunjukkan bahwa ini adalah variabel konstan kelas yang tidak bisa diubah.
-
-### 2.2 Final pada Metode
-
-Metode yang dideklarasikan sebagai `final` tidak dapat di-override oleh kelas turunannya.
-
-#### Contoh:
-
-```java
-public class Kendaraan {
-    public final void jalankan() {
-        System.out.println("Kendaraan berjalan");
-    }
-}
-
-public class Mobil extends Kendaraan {
-    // Tidak bisa override metode jalankan()
-}
-```
-
-**Penjelasan:**
-
-- Metode `jalankan` di dalam kelas `Kendaraan` tidak bisa di-override oleh kelas `Mobil` karena telah dideklarasikan sebagai `final`.
-
-### 2.3 Final pada Kelas
-
-Kelas yang dideklarasikan sebagai `final` tidak bisa dijadikan superclass. Artinya, kelas ini tidak bisa diwarisi oleh kelas lain.
-
-#### Contoh:
-
-```java
-public final class Buku {
-    private String judul;
-
-    public Buku(String judul) {
-        this.judul = judul;
-    }
-}
-
-// public class BukuTeks extends Buku { } // Tidak bisa, karena Buku adalah final
-```
-
----
-
-## 3. Perbedaan Antara Variabel dan Metode Static dengan Non-Static
+## 2. Perbedaan Antara Variabel dan Metode Static dengan Non-Static
 
 | Kriteria | Static                                  | Non-Static                             |
 | -------- | --------------------------------------- | -------------------------------------- |
@@ -164,7 +98,7 @@ public final class Buku {
 
 ---
 
-## 4. Contoh Kombinasi Variabel dan Metode Static
+## 3. Contoh Kombinasi Variabel dan Metode Static
 
 Berikut adalah contoh penggunaan kombinasi variabel dan metode static dalam sebuah kelas.
 
@@ -195,5 +129,3 @@ public class Main {
 - Variabel `hitung` akan terus bertambah setiap kali `tambahHitung()` dipanggil. Karena variabel ini `static`, hasil akhirnya akan mencerminkan total penghitungan dari semua pemanggilan.
 
 ---
-
-Dengan pemahaman mengenai `static` dan `final`, Anda dapat lebih mudah menentukan kapan harus menggunakan variabel atau metode `static` sesuai kebutuhan program.
