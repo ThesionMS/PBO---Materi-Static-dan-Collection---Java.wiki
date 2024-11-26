@@ -3,8 +3,6 @@
 ## **Pengantar Collection di Java**
 Dalam pemrograman Java, **Collection** adalah kerangka kerja yang menyediakan arsitektur untuk menyimpan dan memanipulasi sekumpulan objek. Collection memungkinkan penyimpanan objek dalam sebuah wadah (container) yang memungkinkan pengelolaan data dengan lebih fleksibel.
 
-Java Collection mendukung **polimorfisme**, sehingga dapat menyimpan objek dari kelas apa pun yang diturunkan dari `Object`. Dengan menggunakan **Generics**, Collection dapat mengetahui tipe data yang disimpannya, yang menjadikan program lebih aman dan mengurangi kesalahan runtime.
-
 ## **Dasar-Dasar Java Collection**
 Beberapa operasi dasar yang dapat dilakukan pada Collection antara lain:
 
