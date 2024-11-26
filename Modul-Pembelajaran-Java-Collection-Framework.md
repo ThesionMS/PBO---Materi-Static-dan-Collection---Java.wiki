@@ -20,10 +20,39 @@ Beberapa operasi dasar yang dapat dilakukan pada Collection antara lain:
 #### **Pengertian**:  
 Collection Framework adalah kumpulan antarmuka (interface) dan kelas di Java yang digunakan untuk menyimpan dan memanipulasi kelompok data. Ini mencakup struktur data seperti `List`, `Set`, `Queue`, dan `Map`.
 
-#### **Keuntungan Menggunakan Collection Framework:**
-1. **Reusability**: Dapat digunakan ulang dalam berbagai program.
-2. **Generics**: Mendukung tipe data spesifik sehingga mengurangi kebutuhan casting.
-3. **Manipulasi Data Mudah**: Operasi seperti penambahan, penghapusan, pencarian elemen menjadi lebih sederhana.
+Berikut adalah **keuntungan** dan **kerugian** menggunakan **Collection Framework** dalam Java:
+
+---
+
+### **Keuntungan**:
+
+1. **Bisa Dipakai Lagi (Reusability)**  
+   - Class dan interface dalam Collection Framework sudah siap pakai, sehingga menghemat waktu dan usaha.
+
+2. **Beragam Struktur Data**  
+   - Mendukung berbagai struktur data seperti `List`, `Set`, dan `Map`, yang dapat digunakan sesuai kebutuhan program.
+
+3. **Mendukung Generics**  
+   - Memungkinkan penyimpanan tipe data spesifik, sehingga kode lebih aman dan bebas dari kesalahan tipe data.
+
+4. **Mudah Memanipulasi Data**  
+   - Operasi seperti menambah, menghapus, atau mencari elemen dalam koleksi bisa dilakukan dengan cara yang sederhana.
+
+---
+
+### **Kerugian**:
+
+1. **Kompleksitas Berlebih**  
+   - Karena menawarkan banyak pilihan, pemilihan struktur data yang salah bisa menyebabkan performa program menurun.
+
+2. **Overhead Memori**  
+   - Beberapa implementasi (seperti `HashMap` atau `TreeSet`) dapat menggunakan lebih banyak memori dibanding struktur data sederhana seperti array.
+
+3. **Tidak Cocok untuk Operasi Sederhana**  
+   - Untuk data kecil dan operasi sederhana, menggunakan Collection Framework bisa dianggap terlalu berlebihan.
+
+4. **Kurva Belajar**  
+   - Bagi pemula, memahami berbagai class dan interface di Collection Framework (seperti `ArrayList`, `HashSet`, `LinkedHashMap`, dll.) bisa membingungkan.
 
 ---
 
