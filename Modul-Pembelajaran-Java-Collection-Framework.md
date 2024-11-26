@@ -176,6 +176,14 @@ public class Main {
     }
 }
 ```
+### **Penjelasan Kode: Queue (PriorityQueue)**
+
+1. Membuat objek `angkaQueue` dari class `PriorityQueue`. Objek ini akan menyimpan elemen bertipe `Integer`.
+
+2. **`peek()`**: Mengambil elemen teratas (elemen dengan prioritas tertinggi), yaitu `5`, tanpa menghapusnya dari queue.
+
+3. **`poll()`**: Menghapus elemen teratas (prioritas tertinggi) dari queue. Setelah proses ini, queue akan berisi `[8, 10]`.
+
 
 ---
 
@@ -208,5 +216,17 @@ public class Main {
     }
 }
 ```
+---
 
+### **Penjelasan Kode: Map (HashMap)**
+
+1. Membuat objek `mahasiswaMap` dari class `HashMap`. Objek ini akan menyimpan key bertipe `Integer` dan value bertipe `String`.
+
+2. **`put(key, value)`**: Menambahkan pasangan key-value ke dalam map. Contohnya:
+   - Key `1` memiliki value `"Andi"`.
+   - Key `2` memiliki value `"Budi"`.
+
+3. **`get(key)`**: Mengambil value berdasarkan key. Jika key `2` ada, maka akan mengembalikan `"Budi"`.
+
+4. **`remove(key)`**: Menghapus pasangan key-value yang memiliki key `1`. Setelah ini, pasangan `{1="Andi"}` dihapus dari map.
 ---
